@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supermercado União - Servindo bem, para servir sempre</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ===== TOPBAR ===== -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-left">
+      <span><i class="fas fa-phone"></i> (11) 9999-9999</span>
+      <span><i class="fas fa-envelope"></i> contato@supermercadouniao.com.br</span>
+      <span><i class="fas fa-map-marker-alt"></i> Rua das Flores, 100 - Centro</span>
+    </div>
+    <div class="topbar-right">
+      <span><i class="fas fa-clock"></i> Seg–Sáb: 7h–22h | Dom: 8h–20h</span>
+      <a href="admin/index.html" class="topbar-admin"><i class="fas fa-lock"></i> Admin</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header id="header">
+  <div class="container header-inner">
+    <div class="logo" id="logo">
+      <div class="logo-circle">
+        <div class="logo-star"><i class="fas fa-star"></i></div>
+        <div class="logo-text-top">SUPERMERCADO</div>
+        <div class="logo-u">U</div>
+        <div class="logo-text-main">NIÃO</div>
+        <div class="logo-tagline">Servindo bem, para servir sempre.</div>
+      </div>
+    </div>
+
+    <div class="header-search">
+      <form class="search-form" onsubmit="searchProducts(event)">
+        <input type="text" id="searchInput" placeholder="Buscar produtos, ofertas..." />
+        <button type="submit"><i class="fas fa-search"></i></button>
+      </form>
+    </div>
+
+    <div class="header-actions">
+      <div class="cart-btn" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+        <span class="cart-label">Carrinho</span>
+      </div>
+      <div class="whatsapp-btn">
+        <a href="https://wa.me/5511999999999" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      </div>
+    </div>
+
+    <button class="menu-toggle" id="menuToggle" onclick="toggleMobileMenu()">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+
+  <!-- NAV -->
+  <nav class="main-nav" id="mainNav">
+    <div class="container nav-inner">
+      <ul class="nav-list">
+        <li><a href="#inicio" class="nav-link active"><i class="fas fa-home"></i> Início</a></li>
+        <li class="has-dropdown">
+          <a href="#departamentos" class="nav-link"><i class="fas fa-th-large"></i> Departamentos <i class="fas fa-chevron-down"></i></a>
+          <ul class="dropdown">
+            <li><a href="#"><i class="fas fa-apple-alt"></i> Hortifruti</a></li>
+            <li><a href="#"><i class="fas fa-drumstick-bite"></i> Açougue</a></li>
+            <li><a href="#"><i class="fas fa-fish"></i> Peixaria</a></li>
+            <li><a href="#"><i class="fas fa-bread-slice"></i> Padaria</a></li>
+            <li><a href="#"><i class="fas fa-blender"></i> Laticínios</a></li>
+            <li><a href="#"><i class="fas fa-wine-bottle"></i> Bebidas</a></li>
+            <li><a href="#"><i class="fas fa-broom"></i> Limpeza</a></li>
+            <li><a href="#"><i class="fas fa-baby"></i> Higiene e Beleza</a></li>
+            <li><a href="#"><i class="fas fa-dog"></i> Pet Shop</a></li>
+            <li><a href="#"><i class="fas fa-box"></i> Mercearia</a></li>
+          </ul>
+        </li>
+        <li><a href="#ofertas" class="nav-link"><i class="fas fa-tag"></i> Ofertas</a></li>
+        <li><a href="#produtos" class="nav-link"><i class="fas fa-shopping-basket"></i> Produtos</a></li>
+        <li><a href="#sobre" class="nav-link"><i class="fas fa-info-circle"></i> Sobre</a></li>
+        <li><a href="#contato" class="nav-link"><i class="fas fa-envelope"></i> Contato</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== HERO SLIDER ===== -->
+<section id="inicio" class="hero-section">
+  <div class="slider" id="heroSlider">
+    <div class="slide active" style="background: linear-gradient(135deg, #E31E24 0%, #8B0000 100%);">
+      <div class="slide-content">
+        <div class="slide-badge">Promoção da Semana</div>
+        <h1 class="slide-title">Frutas e Legumes <br><span>Fresquinhos</span> Todo Dia!</h1>
+        <p class="slide-desc">Direto do campo para a sua mesa. Qualidade garantida e preço justo.</p>
+        <div class="slide-actions">
+          <a href="#ofertas" class="btn btn-primary">Ver Ofertas</a>
+          <a href="#produtos" class="btn btn-outline">Explorar</a>
+        </div>
+      </div>
+      <div class="slide-image">
+        <div class="fruit-anim">
+          <div class="fruit f1">🍎</div>
+          <div class="fruit f2">🍌</div>
+          <div class="fruit f3">🍊</div>
+          <div class="fruit f4">🥦</div>
+          <div class="fruit f5">🍇</div>
+          <div class="fruit f6">🍅</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" style="background: linear-gradient(135deg, #FFD100 0%, #e6a800 100%);">
+      <div class="slide-content">
+        <div class="slide-badge" style="background:#E31E24">Oferta Especial</div>
+        <h1 class="slide-title" style="color:#1a1a1a">Açougue <br><span style="color:#E31E24">Premium</span></h1>
+        <p class="slide-desc" style="color:#333">Carnes selecionadas com o melhor corte e procedência garantida.</p>
+        <div class="slide-actions">
+          <a href="#ofertas" class="btn btn-red">Ver Carnes</a>
+          <a href="#produtos" class="btn btn-outline-dark">Explorar</a>
+        </div>
+      </div>
+      <div class="slide-image">
+        <div class="fruit-anim">
+          <div class="fruit f1">🥩</div>
+          <div class="fruit f2">🍖</div>
+          <div class="fruit f3">🥓</div>
+          <div class="fruit f4">🍗</div>
+          <div class="fruit f5">🌭</div>
+          <div class="fruit f6">🥚</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" style="background: linear-gradient(135deg, #1a1a1a 0%, #3a3a3a 100%);">
+      <div class="slide-content">
+        <div class="slide-badge" style="background:#FFD100; color:#1a1a1a">Novidade</div>
+        <h1 class="slide-title">Padaria <br><span style="color:#FFD100">Artesanal</span></h1>
+        <p class="slide-desc">Pão quentinho saindo do forno o dia todo. Prove e se apaixone!</p>
+        <div class="slide-actions">
+          <a href="#ofertas" class="btn btn-yellow">Ver Padaria</a>
+          <a href="#produtos" class="btn btn-outline">Explorar</a>
+        </div>
+      </div>
+      <div class="slide-image">
+        <div class="fruit-anim">
+          <div class="fruit f1">🥖</div>
+          <div class="fruit f2">🥐</div>
+          <div class="fruit f3">🧁</div>
+          <div class="fruit f4">🎂</div>
+          <div class="fruit f5">🍰</div>
+          <div class="fruit f6">🥧</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slider-controls">
+    <button class="slider-btn prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+    <div class="slider-dots" id="sliderDots"></div>
+    <button class="slider-btn next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+  </div>
+
+  <div class="scroll-indicator">
+    <span></span>
+    <p>Role para baixo</p>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats-section">
+  <div class="container stats-grid">
+    <div class="stat-item" data-count="5000">
+      <i class="fas fa-box-open"></i>
+      <div class="stat-number" id="stat1">0</div>
+      <div class="stat-label">Produtos</div>
+    </div>
+    <div class="stat-item" data-count="20">
+      <i class="fas fa-calendar-alt"></i>
+      <div class="stat-number" id="stat2">0</div>
+      <div class="stat-label">Anos de Tradição</div>
+    </div>
+    <div class="stat-item" data-count="50000">
+      <i class="fas fa-users"></i>
+      <div class="stat-number" id="stat3">0</div>
+      <div class="stat-label">Clientes Satisfeitos</div>
+    </div>
+    <div class="stat-item" data-count="10">
+      <i class="fas fa-store"></i>
+      <div class="stat-number" id="stat4">0</div>
+      <div class="stat-label">Departamentos</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DEPARTAMENTOS ===== -->
+<section id="departamentos" class="section departments-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Explore</span>
+      <h2 class="section-title">Nossos <span>Departamentos</span></h2>
+      <p>Tudo que você precisa em um só lugar</p>
+    </div>
+    <div class="departments-grid">
+      <div class="dept-card" onclick="filterByCategory('hortifruti')">
+        <div class="dept-icon">🥬</div>
+        <h3>Hortifruti</h3>
+        <p>Frutas, legumes e verduras frescos</p>
+      </div>
+      <div class="dept-card" onclick="filterByCategory('acougue')">
+        <div class="dept-icon">🥩</div>
+        <h3>Açougue</h3>
+        <p>Carnes selecionadas todo dia</p>
+      </div>
+      <div class="dept-card" onclick="filterByCategory('padaria')">
+        <div class="dept-icon">🥖</div>
+        <h3>Padaria</h3>
+        <p>Pão quentinho e doces artesanais</p>
+      </div>
+      <div class="dept-card" onclick="filterByCategory('laticinios')">
+        <div class="dept-icon">🧀</div>
+        <h3>Laticínios</h3>
+        <p>Leites, queijos e iogurtes</p>
+      </div>
+      <div class="dept-card" onclick="filterByCategory('bebidas')">
+        <div class="dept-icon">🥤</div>
+        <h3>Bebidas</h3>
+        <p>Sucos, refrigerantes e águas</p>
+      </div>
+      <div class="dept-card" onclick="filterByCategory('limpeza')">
+        <div class="dept-icon">🧹</div>
+        <h3>Limpeza</h3>
+        <p>Produtos de limpeza e higiene</p>
+      </div>
+      <div class="dept-card" onclick="filterByCategory('pet')">
+        <div class="dept-icon">🐾</div>
+        <h3>Pet Shop</h3>
+        <p>Tudo para seu bichinho</p>
+      </div>
+      <div class="dept-card" onclick="filterByCategory('mercearia')">
+        <div class="dept-icon">🛒</div>
+        <h3>Mercearia</h3>
+        <p>Arroz, feijão e muito mais</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OFERTAS ===== -->
+<section id="ofertas" class="section offers-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Economize</span>
+      <h2 class="section-title">Ofertas da <span>Semana</span></h2>
+      <p>Aproveite antes que acabe!</p>
+    </div>
+
+    <div class="offers-countdown">
+      <span><i class="fas fa-fire"></i> As ofertas acabam em:</span>
+      <div class="countdown" id="countdown">
+        <div class="cd-item"><span id="cdDays">00</span><label>Dias</label></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-item"><span id="cdHours">00</span><label>Horas</label></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-item"><span id="cdMins">00</span><label>Min</label></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-item"><span id="cdSecs">00</span><label>Seg</label></div>
+      </div>
+    </div>
+
+    <div class="offers-grid" id="offersGrid"></div>
+  </div>
+</section>
+
+<!-- ===== BANNER PROMOCIONAL ===== -->
+<section class="promo-banner">
+  <div class="container promo-inner">
+    <div class="promo-text">
+      <h2>Leve mais, <span>pague menos!</span></h2>
+      <p>Na compra de R$ 200 ou mais, ganhe 10% de desconto no total da compra.</p>
+      <a href="#produtos" class="btn btn-primary">Aproveitar agora</a>
+    </div>
+    <div class="promo-emojis">
+      <span>💰</span><span>🛒</span><span>🎉</span><span>💸</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUTOS ===== -->
+<section id="produtos" class="section products-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Catálogo</span>
+      <h2 class="section-title">Nossos <span>Produtos</span></h2>
+    </div>
+
+    <div class="products-filters">
+      <button class="filter-btn active" onclick="filterProducts('todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filterProducts('hortifruti', this)">🥬 Hortifruti</button>
+      <button class="filter-btn" onclick="filterProducts('acougue', this)">🥩 Açougue</button>
+      <button class="filter-btn" onclick="filterProducts('padaria', this)">🥖 Padaria</button>
+      <button class="filter-btn" onclick="filterProducts('bebidas', this)">🥤 Bebidas</button>
+      <button class="filter-btn" onclick="filterProducts('mercearia', this)">🛒 Mercearia</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+
+    <div class="load-more-wrap">
+      <button class="btn btn-outline-red" onclick="loadMoreProducts()"><i class="fas fa-plus"></i> Carregar Mais</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOBRE ===== -->
+<section id="sobre" class="section about-section">
+  <div class="container about-inner">
+    <div class="about-image">
+      <div class="about-img-wrap">
+        <div class="about-logo-big">
+          <div class="logo-circle large">
+            <div class="logo-star"><i class="fas fa-star"></i></div>
+            <div class="logo-text-top">SUPERMERCADO</div>
+            <div class="logo-u">U</div>
+            <div class="logo-text-main">NIÃO</div>
+            <div class="logo-tagline">Servindo bem, para servir sempre.</div>
+          </div>
+        </div>
+        <div class="about-badge">+20 anos de tradição</div>
+      </div>
+    </div>
+    <div class="about-content">
+      <span class="section-tag">Quem Somos</span>
+      <h2 class="section-title">Sobre o <span>Supermercado União</span></h2>
+      <p>Há mais de 20 anos servindo a comunidade com qualidade, variedade e os melhores preços. O Supermercado União nasceu do sonho de oferecer um espaço de compras acolhedor, onde cada cliente é tratado como família.</p>
+      <p>Nossa missão é clara: <strong>servindo bem, para servir sempre</strong>. Trabalhamos diariamente para garantir produtos frescos, atendimento de qualidade e um ambiente agradável para toda a família.</p>
+
+      <div class="about-features">
+        <div class="feature-item">
+          <i class="fas fa-check-circle"></i>
+          <span>Produtos frescos todos os dias</span>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-check-circle"></i>
+          <span>Estacionamento gratuito</span>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-check-circle"></i>
+          <span>Açougue e padaria próprios</span>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-check-circle"></i>
+          <span>Aceita todos os cartões</span>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-check-circle"></i>
+          <span>Programa de fidelidade</span>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-check-circle"></i>
+          <span>Delivery disponível</span>
+        </div>
+      </div>
+
+      <a href="#contato" class="btn btn-primary">Entre em Contato</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DEPOIMENTOS ===== -->
+<section class="testimonials-section section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Avaliações</span>
+      <h2 class="section-title">O que nossos <span>clientes dizem</span></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"O melhor supermercado da região! Sempre encontro tudo que preciso e o atendimento é excelente."</p>
+        <div class="author">
+          <div class="author-avatar">M</div>
+          <div><strong>Maria Silva</strong><span>Cliente há 5 anos</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Carnes frescas, hortifruti de qualidade e preços justos. Não troco por nada!"</p>
+        <div class="author">
+          <div class="author-avatar">J</div>
+          <div><strong>João Santos</strong><span>Cliente há 3 anos</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"A padaria é simplesmente incrível. O pão de queijo é o melhor que já comi!"</p>
+        <div class="author">
+          <div class="author-avatar">A</div>
+          <div><strong>Ana Oliveira</strong><span>Cliente há 7 anos</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTATO ===== -->
+<section id="contato" class="section contact-section">
+  <div class="container contact-inner">
+    <div class="contact-info">
+      <span class="section-tag">Fale Conosco</span>
+      <h2 class="section-title">Entre em <span>Contato</span></h2>
+      <div class="contact-items">
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <strong>Endereço</strong>
+            <span>Rua das Flores, 100 - Centro<br>São Paulo - SP, 01000-000</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <div>
+            <strong>Telefone</strong>
+            <span>(11) 9999-9999<br>(11) 8888-8888</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fab fa-whatsapp"></i>
+          <div>
+            <strong>WhatsApp</strong>
+            <span>(11) 99999-9999</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-clock"></i>
+          <div>
+            <strong>Horário</strong>
+            <span>Seg–Sáb: 7h às 22h<br>Dom e Feriados: 8h às 20h</span>
+          </div>
+        </div>
+      </div>
+      <div class="social-links">
+        <a href="#" class="social-btn fb"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-btn ig"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-btn wa"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" class="social-btn yt"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="contact-form-wrap">
+      <form class="contact-form" onsubmit="submitContact(event)">
+        <h3>Envie uma Mensagem</h3>
+        <div class="form-group">
+          <label>Nome</label>
+          <input type="text" placeholder="Seu nome completo" required />
+        </div>
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" placeholder="seu@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>Telefone</label>
+          <input type="tel" placeholder="(11) 99999-9999" />
+        </div>
+        <div class="form-group">
+          <label>Mensagem</label>
+          <textarea rows="4" placeholder="Como podemos ajudar?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary full-width"><i class="fas fa-paper-plane"></i> Enviar Mensagem</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MAPA ===== -->
+<div class="map-section">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1975!2d-46.6575!3d-23.5619!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDMzJzQyLjgiUyA0NsKwMzknMjcuMCJX!5e0!3m2!1spt!2sbr!4v1234567890" allowfullscreen="" loading="lazy" title="Localização"></iframe>
+</div>
+
+<!-- ===== NEWSLETTER ===== -->
+<section class="newsletter-section">
+  <div class="container newsletter-inner">
+    <div>
+      <h2><i class="fas fa-bell"></i> Receba nossas ofertas!</h2>
+      <p>Cadastre seu e-mail e fique por dentro de todas as promoções</p>
+    </div>
+    <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+      <input type="email" placeholder="Digite seu e-mail" required />
+      <button type="submit" class="btn btn-primary">Cadastrar</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="logo-circle small">
+        <div class="logo-star"><i class="fas fa-star"></i></div>
+        <div class="logo-text-top">SUPERMERCADO</div>
+        <div class="logo-u">U</div>
+        <div class="logo-text-main">NIÃO</div>
+      </div>
+      <p>Servindo bem, para servir sempre. Qualidade e tradição há mais de 20 anos.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Links Rápidos</h4>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#departamentos">Departamentos</a></li>
+        <li><a href="#ofertas">Ofertas</a></li>
+        <li><a href="#produtos">Produtos</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Departamentos</h4>
+      <ul>
+        <li><a href="#">Hortifruti</a></li>
+        <li><a href="#">Açougue</a></li>
+        <li><a href="#">Padaria</a></li>
+        <li><a href="#">Laticínios</a></li>
+        <li><a href="#">Bebidas</a></li>
+        <li><a href="#">Limpeza</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Contato</h4>
+      <p><i class="fas fa-phone"></i> (11) 9999-9999</p>
+      <p><i class="fab fa-whatsapp"></i> (11) 99999-9999</p>
+      <p><i class="fas fa-envelope"></i> contato@supermercadouniao.com.br</p>
+      <p><i class="fas fa-map-marker-alt"></i> Rua das Flores, 100</p>
+      <div class="social-links mt-1">
+        <a href="#" class="social-btn fb"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-btn ig"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-btn wa"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2024 Supermercado União. Todos os direitos reservados.</p>
+      <p>Desenvolvido com <i class="fas fa-heart" style="color:#E31E24"></i> para nossos clientes</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== CART SIDEBAR ===== -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3><i class="fas fa-shopping-cart"></i> Meu Carrinho</h3>
+    <button onclick="toggleCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <i class="fas fa-shopping-cart"></i>
+      <p>Seu carrinho está vazio</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">Total: <strong id="cartTotal">R$ 0,00</strong></div>
+    <button class="btn btn-primary full-width" onclick="checkout()"><i class="fas fa-whatsapp"></i> Finalizar pelo WhatsApp</button>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== BACK TO TOP ===== -->
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()"><i class="fas fa-chevron-up"></i></button>
+
+<!-- ===== FLOATING WHATSAPP ===== -->
+<a href="https://wa.me/5511999999999" target="_blank" class="float-whatsapp">
+  <i class="fab fa-whatsapp"></i>
+  <span class="float-label">Fale conosco</span>
+</a>
+
+<script src="js/main.js"></script>
+</body>
+</html>
